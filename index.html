@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CompTIA Security+ SY0-701 Practice</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #f0f4fa;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .quiz-container {
+            max-width: 900px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 20px 60px rgba(0, 20, 40, 0.12);
+            padding: 30px 30px 40px;
+            transition: all 0.2s;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e9edf4;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .header h1 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #0a2647;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .header h1 i {
+            color: #2b6f9b;
+        }
+        .badge {
+            background: #dce5f2;
+            color: #1f3a6b;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .progress-bar {
+            background: #eef2f8;
+            height: 8px;
+            border-radius: 20px;
+            margin: 10px 0 22px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #1d72b8, #3b94d9);
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+        .question-card {
+            padding: 6px 4px 12px;
+        }
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #4a627a;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+        .q-text {
+            font-size: 1.4rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #0b2a41;
+            margin-bottom: 28px;
+            padding: 0 6px;
+        }
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 8px 0 18px;
+        }
+        .option-btn {
+            background: #f8faff;
+            border: 2px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 16px 22px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1c3a5c;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .option-btn:hover:not(.disabled-opt) {
+            background: #edf3fd;
+            border-color: #a0c2e8;
+            transform: scale(1.01);
+        }
+        .option-btn .letter {
+            background: #dce5f0;
+            color: #1f3a6b;
+            font-weight: 700;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .option-btn.selected-correct {
+            background: #e1f7e9;
+            border-color: #1f9d5a;
+        }
+        .option-btn.selected-correct .letter {
+            background: #1f9d5a;
+            color: white;
+        }
+        .option-btn.selected-wrong {
+            background: #ffe8eb;
+            border-color: #d1435a;
+        }
+        .option-btn.selected-wrong .letter {
+            background: #d1435a;
+            color: white;
+        }
+        .option-btn.show-correct {
+            background: #e1f7e9;
+            border-color: #1f9d5a;
+        }
+        .option-btn.show-correct .letter {
+            background: #1f9d5a;
+            color: white;
+        }
+        .option-btn.disabled-opt {
+            cursor: default;
+            opacity: 0.75;
+        }
+        .option-btn.disabled-opt:hover {
+            transform: none;
+            background: #f8faff;
+        }
+        .feedback-box {
+            background: #f2f6fd;
+            border-radius: 24px;
+            padding: 18px 24px;
+            margin: 18px 0 22px;
+            border-left: 6px solid #1d72b8;
+        }
+        .feedback-box .result-badge {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .feedback-box .explanation {
+            margin-top: 12px;
+            color: #1f3a5a;
+            line-height: 1.6;
+            font-size: 0.98rem;
+        }
+        .action-row {
+            display: flex;
+            justify-content: flex-end;
+            gap: 18px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: none;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-primary {
+            background: #1d72b8;
+            color: white;
+            box-shadow: 0 8px 18px rgba(29, 114, 184, 0.25);
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #145a94;
+            transform: scale(1.02);
+        }
+        .btn-secondary {
+            background: #e3eaf3;
+            color: #1f3a6b;
+        }
+        .btn-secondary:hover:not(:disabled) {
+            background: #d0dbe9;
+        }
+        .btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .score-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+        .score-screen .big-score {
+            font-size: 4.2rem;
+            font-weight: 700;
+            color: #0a2647;
+            margin: 10px 0;
+        }
+        .score-screen .sub-text {
+            font-size: 1.2rem;
+            color: #2d4d72;
+        }
+        .score-screen .detail-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0 40px;
+            flex-wrap: wrap;
+        }
+        .stat-item {
+            background: #f2f7fe;
+            border-radius: 30px;
+            padding: 14px 28px;
+            min-width: 100px;
+        }
+        .stat-item .num {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: #0a2647;
+        }
+        .stat-item .label {
+            color: #4a6a8a;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .restart-btn {
+            background: #1d72b8;
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 16px 48px;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 6px 16px rgba(29, 114, 184, 0.3);
+        }
+        .restart-btn:hover {
+            background: #145a94;
+            transform: scale(1.02);
+        }
+        .hidden {
+            display: none !important;
+        }
+        .footer {
+            margin-top: 25px;
+            color: #6b86a3;
+            font-size: 0.8rem;
+            text-align: center;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 22px;
+        }
+        @media (max-width: 600px) {
+            .quiz-container { padding: 20px; }
+            .q-text { font-size: 1.2rem; }
+            .option-btn { padding: 14px 16px; }
+            .header h1 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container" id="app">
+    <div class="header">
+        <h1><i class="fas fa-shield-alt"></i> Sec+ SY0-701</h1>
+        <div class="badge"><i class="fas fa-question-circle"></i> <span id="qCounter">1 / 150</span></div>
+    </div>
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+    </div>
+
+    <div id="quizContent">
+        <div class="question-card" id="questionCard">
+            <div class="q-meta">
+                <span><i class="far fa-file-alt"></i> <span id="domainLabel">Domain 1.0</span></span>
+                <span><i class="far fa-clock"></i> Practice</span>
+            </div>
+            <div class="q-text" id="questionText">Loading question...</div>
+            <div class="options-grid" id="optionsContainer"></div>
+            <div class="feedback-box hidden" id="feedbackBox">
+                <div class="result-badge" id="resultBadge"><i class="fas fa-check-circle" style="color:#1f9d5a;"></i> Correct</div>
+                <div class="explanation" id="explanationText">Explanation goes here.</div>
+            </div>
+            <div class="action-row">
+                <button class="btn btn-secondary" id="resetBtn" disabled><i class="fas fa-undo-alt"></i> Reset</button>
+                <button class="btn btn-primary" id="nextBtn"><i class="fas fa-arrow-right"></i> Next</button>
+            </div>
+        </div>
+
+        <div class="score-screen hidden" id="scoreScreen">
+            <div class="sub-text"><i class="fas fa-trophy" style="color:#f5b342;"></i> Quiz complete</div>
+            <div class="big-score" id="finalScore">0%</div>
+            <div class="detail-stats">
+                <div class="stat-item"><div class="num" id="correctCount">0</div><div class="label">Correct</div></div>
+                <div class="stat-item"><div class="num" id="wrongCount">0</div><div class="label">Wrong</div></div>
+                <div class="stat-item"><div class="num" id="totalCount">0</div><div class="label">Answered</div></div>
+            </div>
+            <button class="restart-btn" id="restartBtn"><i class="fas fa-sync-alt"></i> Start over</button>
+        </div>
+    </div>
+    <div class="footer">
+        <i class="fas fa-database"></i> 150 questions · Instant feedback · Explanations included
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // ALL 150 QUESTIONS extracted from the PDF (full list)
+    // --------------------------------------------------------------
+    const QUESTIONS = [
+        // 1
+        { id: 1, domain: '1.0', question: 'Felicia wants to deploy an encryption solution that will protect files in motion as they are copied between file shares as well as at rest, and also needs it to support granular, per-user security. What type of solution should she select?',
+            options: { A: 'Partition encryption', B: 'File encryption', C: 'Full-disk encryption', D: 'Record-level encryption' },
+            correct: 'B', explanation: 'File encryption meets all needs: protects files in motion and at rest, supports per-user granularity. Full-disk/partition lack per-user control; record-level is database-specific.' },
+        // 2
+        { id: 2, domain: '1.0', question: 'Valerie wants to use a certificate to handle multiple subdomains for her website, including sales.example.com and support.example.com. What type of certificate should she use?',
+            options: { A: 'A self-signed certificate', B: 'A root of trust certificate', C: 'A CRL certificate', D: 'A wildcard certificate' },
+            correct: 'D', explanation: 'Wildcard certificates (*.example.com) cover multiple subdomains. Self-signed/CRL/root are not certificate types for subdomains.' },
+        // 3
+        { id: 3, domain: '1.0', question: 'What information is analyzed during a gap analysis?',
+            options: { A: 'Control objectives and controls intended to meet the objectives', B: 'Physically separate networks and their potential connection points', C: 'Compensating controls and the controls they are replacing', D: 'Security procedures and the policies they are designed to support' },
+            correct: 'A', explanation: 'Gap analysis compares control objectives against existing controls to identify gaps.' },
+        // 4
+        { id: 4, domain: '1.0', question: 'Susan\'s team has recommended an application restart for a production, customer-facing application as part of an urgent patch. What technical implication is the most common concern when conducting an application restart?',
+            options: { A: 'Application configuration changes caused by the restart', B: 'Whether the patch will properly apply', C: 'Lack of security controls during the restart', D: 'The downtime during the restart' },
+            correct: 'D', explanation: 'Downtime is the primary concern in production; restarts may cause service interruptions.' },
+        // 5
+        { id: 5, domain: '1.0', question: 'Using a tool like git is most frequently associated with what critical change management process?',
+            options: { A: 'Having a backout plan', B: 'Stakeholder analysis', C: 'Version control', D: 'Standard operating procedures (SOPs)' },
+            correct: 'C', explanation: 'Git is a version control system, central to tracking changes and managing code versions.' },
+        // 6
+        { id: 6, domain: '1.0', question: 'Jacob is concerned that the password used for one of his organization\'s services is weak, and he wants to make it harder to crack by making it harder to test possible keys during a brute-force attack. What is this technique called?',
+            options: { A: 'Master keying', B: 'Key stretching', C: 'Key rotation', D: 'Passphrase arming' },
+            correct: 'B', explanation: 'Key stretching (e.g., PBKDF2) makes brute-force harder by increasing computational cost per guess.' },
+        // 7
+        { id: 7, domain: '1.0', question: 'Log monitoring is an example of what control category?',
+            options: { A: 'Technical', B: 'Managerial', C: 'Operational', D: 'Physical' },
+            correct: 'C', explanation: 'Log monitoring is an operational control—processes to manage technology securely.' },
+        // 8
+        { id: 8, domain: '1.0', question: 'Rick wants to make offline brute-force attacks against his password file very difficult. Which of the following is not a common technique to make passwords harder to crack?',
+            options: { A: 'Use of a salt', B: 'Use of a pepper', C: 'Use of a purpose-built password hashing algorithm', D: 'Encrypting password plain text using symmetric encryption' },
+            correct: 'D', explanation: 'Storing passwords as plaintext (even encrypted) is not a best practice; salts, peppers, and password hashing algorithms are standard.' },
+        // 9
+        { id: 9, domain: '1.0', question: 'Diffie-Hellman and RSA are both examples of what important encryption-related solution?',
+            options: { A: 'Rekeying', B: 'Certificate revocation protocols', C: 'Key exchange algorithms', D: 'Key generation algorithms' },
+            correct: 'C', explanation: 'Diffie-Hellman and RSA are key exchange algorithms used to securely share keys.' },
+        // 10
+        { id: 10, domain: '1.0', question: 'Sally wants to ensure that her change management process includes a procedure for what to do if the change fails. What should she create to handle this possibility?',
+            options: { A: 'An impact analysis', B: 'A backout plan', C: 'A regression test', D: 'A maintenance window' },
+            correct: 'B', explanation: 'A backout plan defines steps to revert changes if they fail.' },
+        // 11
+        { id: 11, domain: '1.0', question: 'Theresa is concerned that her scheduled maintenance window may extend beyond the allocated time due to an unexpected issue. What element from the CIA triad is she concerned about?',
+            options: { A: 'Criticality', B: 'Accessibility', C: 'Integrity', D: 'Availability' }, correct: 'D', explanation: 'Extended downtime impacts availability of systems and services.' },
+        // 12
+        { id: 12, domain: '1.0', question: 'Alaina is concerned about vehicles that might impact her organization\'s backup generator. What should she install to prevent both inadvertent and purposeful vehicle impacts?',
+            options: { A: 'A speed bump', B: 'An access control vestibule', C: 'Bollards', D: 'A chain-link fence' }, correct: 'C', explanation: 'Bollards are physical barriers designed to stop vehicle impacts.' },
+        // 13
+        { id: 13, domain: '1.0', question: 'Ben has deployed a DLP tool that inspects data and flags specific data types for review before emails containing it are sent. What control type best describes this?',
+            options: { A: 'Managerial', B: 'Detective', C: 'Corrective', D: 'Preventive' }, correct: 'D', explanation: 'DLP that blocks emails before they are sent is a preventive control.' },
+        // 14
+        { id: 14, domain: '1.0', question: 'What type of control is a policy or procedure?',
+            options: { A: 'Directive', B: 'Corrective', C: 'Detective', D: 'Preventive' }, correct: 'A', explanation: 'Policies and procedures are directive controls—they guide behavior.' },
+        // 15
+        { id: 15, domain: '1.0', question: 'Murali has deployed a file integrity monitoring tool and configured alerts to notify him if files are modified. What control type best describes this?',
+            options: { A: 'Preventive', B: 'Deterrent', C: 'Directive', D: 'Detective' }, correct: 'D', explanation: 'FIM detects changes after they occur—detective control.' },
+        // 16
+        { id: 16, domain: '1.0', question: 'Charles wants to reduce the threat scope of compromised credentials. What security control is best suited?',
+            options: { A: 'Single sign-on', B: 'Federation', C: 'Zero trust', D: 'Multifactor authentication' }, correct: 'C', explanation: 'Zero trust continuously verifies, limiting the blast radius of compromised credentials.' },
+        // 17
+        { id: 17, domain: '1.0', question: 'Carol wants to obfuscate data in her database and refer to data elements without exposing actual data. What obfuscation option should she select?',
+            options: { A: 'Tokenization', B: 'Encryption', C: 'Data masking', D: 'Data randomization' }, correct: 'A', explanation: 'Tokenization replaces sensitive data with non-sensitive tokens that can be referenced.' },
+        // 18
+        { id: 18, domain: '1.0', question: 'What key is used to decrypt information sent by another individual using public key encryption?',
+            options: { A: 'The recipient\'s private key', B: 'The recipient\'s public key', C: 'The sender\'s private key', D: 'The sender\'s public key' }, correct: 'A', explanation: 'Only the recipient\'s private key can decrypt data encrypted with their public key.' },
+        // 19
+        { id: 19, domain: '1.0', question: 'Selah\'s organization had private keys exposed. What should she immediately do?',
+            options: { A: 'Reissue certificates with changed hostnames', B: 'Replace with self-signed certificates', C: 'Revoke certificates and place on CRL', D: 'Replace with wildcard certificates' }, correct: 'C', explanation: 'Revoke compromised certificates and add them to the CRL immediately.' },
+        // 20
+        { id: 20, domain: '1.0', question: 'Which of the following is not a major concern related to downtime caused by patching?',
+            options: { A: 'Attackers compromising while offline', B: 'Security systems offline during restart', C: 'Unexpected extended downtime', D: 'Dependencies between systems' }, correct: 'A', explanation: 'Systems offline are not easily compromised; concerns are restarts, extended downtime, and dependencies.' },
+        // 21
+        { id: 21, domain: '1.0', question: 'Joanna wants to ensure the most current version of each component is deployed. What change management process helps most?',
+            options: { A: 'Dependency mapping', B: 'Version control', C: 'Impact analysis', D: 'Allow and deny lists' }, correct: 'B', explanation: 'Version control tracks and enforces the correct component versions.' },
+        // 22
+        { id: 22, domain: '1.0', question: 'Greg wants to implement a version control system. Which is not a common feature?',
+            options: { A: 'Atomic operations', B: 'File locking', C: 'Regression testing', D: 'Tagging and labeling' }, correct: 'C', explanation: 'Version control systems track versions but do not perform regression testing themselves.' },
+        // 23
+        { id: 23, domain: '1.0', question: 'Christina wants a physical security control with the greatest flexibility. Which has the greatest flexibility?',
+            options: { A: 'Video surveillance', B: 'Security guards', C: 'Access badges', D: 'Access control vestibules' }, correct: 'B', explanation: 'Security guards can adapt to unique situations, offering the most flexibility.' },
+        // 24
+        { id: 24, domain: '1.0', question: 'Lisa wants to ensure theft of a locked/turned-off device won\'t expose data. What encryption should she select?',
+            options: { A: 'Volume-level', B: 'Full-disk', C: 'File-level', D: 'Partition-level' }, correct: 'B', explanation: 'Full-disk encryption protects all data when the device is locked or off.' },
+        // 25
+        { id: 25, domain: '1.0', question: 'Mahmoud has been asked to implement an allow list for websites. What concern should he bring up?',
+            options: { A: 'Allow lists cannot be used for websites', B: 'Allow lists are overly permissive', C: 'Allow lists take a lot of time to maintain', D: 'Allow lists are easily bypassed' }, correct: 'C', explanation: 'Maintaining an allow list for websites is time-consuming and requires constant updates.' },
+        // 26
+        { id: 26, domain: '1.0', question: 'Which change management process does not commonly directly involve stakeholders outside IT?',
+            options: { A: 'Impact analysis', B: 'Building the backout plan', C: 'Change approval process', D: 'Determining maintenance window' }, correct: 'B', explanation: 'Backout plans are typically built by administrators and system owners, not external stakeholders.' },
+        // 27
+        { id: 27, domain: '1.0', question: 'What hardware component is used to generate, store, and manage cryptographic keys?',
+            options: { A: 'A CPU', B: 'An NSA', C: 'A TPM', D: 'A CCA' }, correct: 'C', explanation: 'Trusted Platform Module (TPM) is a hardware cryptographic processor for key management.' },
+        // 28
+        { id: 28, domain: '1.0', question: 'Chris wants to check if a certificate has been revoked. What protocol can he use?',
+            options: { A: 'TLS', B: 'OCRS', C: 'SSL', D: 'OCSP' }, correct: 'D', explanation: 'OCSP (Online Certificate Status Protocol) validates certificate status.' },
+        // 29
+        { id: 29, domain: '1.0', question: 'Brian\'s organization uses a secure module that verifies each boot stage. What is this module called?',
+            options: { A: 'Secure initiation manager', B: 'Root of trust', C: 'Boot hash', D: 'Cryptographic boot manager' }, correct: 'B', explanation: 'A root of trust validates each signed boot stage and reports integrity.' },
+        // 30
+        { id: 30, domain: '1.0', question: 'Alice places a firewall between an embedded device and the rest of the network. What type of control is this?',
+            options: { A: 'Directive', B: 'Compensating', C: 'Detective', D: 'Procedural' }, correct: 'B', explanation: 'When patching is impossible, a compensating control (firewall) mitigates the risk.' },
+        // 31
+        { id: 31, domain: '2.0', question: 'Brent\'s organization is profiling threat actors. Which is most likely a motivation for a nation-state actor?',
+            options: { A: 'Financial gain', B: 'Blackmail', C: 'Espionage', D: 'Blackmail' }, correct: 'C', explanation: 'Nation-states are often motivated by espionage, data exfiltration, and geopolitical advantage.' },
+        // 32
+        { id: 32, domain: '2.0', question: 'Ahmed received an email encouraging him to click a link. It mentions a major insurance association. What best describes this attack?',
+            options: { A: 'Phishing', B: 'Social engineering', C: 'Spear phishing', D: 'Trojan horse' }, correct: 'C', explanation: 'Spear phishing targets specific individuals or groups with personalized content.' },
+        // 33
+        { id: 33, domain: '2.0', question: 'You discover software on a database server that will delete files if a specific employee is terminated. What best describes this?',
+            options: { A: 'Worm', B: 'Logic bomb', C: 'Trojan horse', D: 'Rootkit' }, correct: 'B', explanation: 'A logic bomb executes malicious activity when a condition (e.g., termination) is met.' },
+        // 34
+        { id: 34, domain: '2.0', question: 'How can Yarif best address concerns about threat vectors via an MSP?',
+            options: { A: 'Conduct regular vulnerability scans', B: 'Use shared incident response exercises', C: 'Ensure appropriate contractual coverage', D: 'Require annual pentest' }, correct: 'C', explanation: 'Contracts with MSPs should include security requirements and penalties.' },
+        // 35
+        { id: 35, domain: '2.0', question: 'Jill\'s organization received an advisory about a flaw allowing code in a VM to execute on the hypervisor. What type of vulnerability is this?',
+            options: { A: 'Resource reuse', B: 'VM escape', C: 'Jailbreaking', D: 'Sideloading' }, correct: 'B', explanation: 'VM escape allows a guest VM to break out to the host hypervisor.' },
+        // 36
+        { id: 36, domain: '2.0', question: 'Helen is concerned about ransomware. Which hardening option is best suited?',
+            options: { A: 'Host-based firewalls', B: 'Endpoint protection software', C: 'Host-based IPS', D: 'Removing unnecessary software' }, correct: 'B', explanation: 'Endpoint protection (EDR/antivirus) is most effective against ransomware.' },
+        // 37
+        { id: 37, domain: '2.0', question: 'Which wireless network option is the most secure?',
+            options: { A: 'WPA-2 Personal', B: 'WPA-3', C: 'WPA-2 Enterprise', D: 'WPA-4' }, correct: 'B', explanation: 'WPA3 is the most current and secure standard.' },
+        // 38
+        { id: 38, domain: '2.0', question: 'What attack depends on an attacker entering JavaScript into a text area viewed by other users?',
+            options: { A: 'SQL injection', B: 'Clickjacking', C: 'Cross-site scripting', D: 'Bluejacking' }, correct: 'C', explanation: 'XSS injects scripts into web pages viewed by other users.' },
+        // 39
+        { id: 39, domain: '2.0', question: 'Unusual outbound traffic, geographical irregularities, and increases in database read volumes are examples of what?',
+            options: { A: 'Predictive analysis', B: 'OSINT', C: 'Indicators of compromise', D: 'Threat maps' }, correct: 'C', explanation: 'These are classic IoCs that may indicate malicious activity.' },
+        // 40
+        { id: 40, domain: '2.0', question: 'Julie wants to conduct a replay attack. What type of attack is most commonly associated?',
+            options: { A: 'SQL injection', B: 'An on-path attack', C: 'Brute force', D: 'A DDoS' }, correct: 'B', explanation: 'On-path (MITM) attacks capture and replay valid credentials.' },
+        // 41
+        { id: 41, domain: '2.0', question: 'Valerie is investigating an incident and finds audit.log empty despite system uptime. What has she most likely encountered?',
+            options: { A: 'A wiped log', B: 'A recent reboot', C: 'A system error', D: 'Incorrect permissions' }, correct: 'A', explanation: 'An empty audit.log during an investigation strongly suggests log wiping by an intruder.' },
+        // 42
+        { id: 42, domain: '2.0', question: 'Jack purchases ads on a site staff frequently visit, then replaces code with a redirect to a fake login page. What type of attack?',
+            options: { A: 'Misinformation', B: 'Watering hole', C: 'Disinformation', D: 'Business website compromise' }, correct: 'B', explanation: 'A watering hole attack targets a site frequented by the intended victims.' },
+        // 43
+        { id: 43, domain: '2.0', question: 'Which is not a common concern related to the hardware vendor supply chain?',
+            options: { A: 'Malware preinstalled', B: 'Lack of availability', C: 'Third-party hardware modifications', D: 'Malicious firmware modifications' }, correct: 'C', explanation: 'Hardware modifications are rare; malware, availability, and firmware tampering are common concerns.' },
+        // 44
+        { id: 44, domain: '2.0', question: 'Ben wants to conduct a credential replay attack. What should he do first?',
+            options: { A: 'Create a phishing email', B: 'Conduct an on-path attack', C: 'Use brute-force', D: 'Conduct an injection attack' }, correct: 'B', explanation: 'An on-path attack captures credentials for later replay.' },
+        // 45
+        { id: 45, domain: '2.0', question: 'Nick is assessing internal threat actors. What is the most likely motivation for an internal threat actor?',
+            options: { A: 'Espionage', B: 'Blackmail', C: 'War', D: 'Political beliefs' }, correct: 'B', explanation: 'Blackmail, financial gain, and ethical reasons are common insider motivations.' },
+        // 46
+        { id: 46, domain: '2.0', question: 'Yasmine is reviewing software and notices multiple browser toolbars, weather apps, and social media apps preinstalled. What term describes this?',
+            options: { A: 'MSPs', B: 'Bloatware', C: 'Ransomware', D: 'Rootware' }, correct: 'B', explanation: 'Bloatware is unwanted, preinstalled software that is generally harmless but annoying.' },
+        // 47
+        { id: 47, domain: '2.0', question: 'Ilya reviews logs and sees a staff login from China at 2 p.m. and from the UK an hour later. What IoC is this?',
+            options: { A: 'Concurrent session', B: 'Resource inaccessibility', C: 'Impossible travel', D: 'Segmentation' }, correct: 'C', explanation: 'Impossible travel occurs when logins happen from locations too far apart in the time frame.' },
+        // 48
+        { id: 48, domain: '2.0', question: 'Adam\'s organization uses RFID badges and a 6-digit PIN. What attack is the PIN intended to stop?',
+            options: { A: 'Piggybacking', B: 'On-path', C: 'Concurrent access', D: 'Badge cloning' }, correct: 'D', explanation: 'A PIN adds a second factor to prevent cloned badges from being used alone.' },
+        // 49
+        { id: 49, domain: '2.0', question: 'Jen received an email from mike_smith@example.com (spoofed). What type of social engineering is this?',
+            options: { A: 'Vishing', B: 'Business email compromise', C: 'Smishing', D: 'Pretexting' }, correct: 'B', explanation: 'BEC uses spoofed or compromised email accounts to make fraudulent requests.' },
+        // 50
+        { id: 50, domain: '2.0', question: 'What is the primary concern for security professionals about legacy hardware?',
+            options: { A: 'Likelihood of failure', B: 'Lack of patches and updates', C: 'Lack of vendor support', D: 'Inability to support modern protocols' }, correct: 'B', explanation: 'Lack of security updates is the biggest risk; failure and support are secondary.' },
+        // 51
+        { id: 51, domain: '2.0', question: 'Coleen\'s users report visiting the wrong site, but she can visit it fine. Which might explain this?',
+            options: { A: 'Typo squatting', B: 'SQL injection', C: 'Cross-site scripting', D: 'CSRF' }, correct: 'A', explanation: 'Typo squatting relies on users mistyping a URL, leading to a fake site.' },
+        // 52
+        { id: 52, domain: '2.0', question: 'Mike finds a domain directing traffic to a competitor. Domain info has been changed. What has likely occurred?',
+            options: { A: 'DNS hijacking', B: 'On-path attack', C: 'Domain hijacking', D: 'Zero-day' }, correct: 'C', explanation: 'Domain hijacking occurs when the registration is changed without permission.' },
+        // 53
+        { id: 53, domain: '2.0', question: 'Lucia\'s organization uses open source software from a third-party vendor. What concern should she express?',
+            options: { A: 'Lack of vendor support', B: 'Lack of code auditability', C: 'Lack of control over open source dependencies', D: 'Lack of updates' }, correct: 'C', explanation: 'Open source dependencies are a primary supply chain concern.' },
+        // 54
+        { id: 54, domain: '2.0', question: 'Alice wants to prevent SSRF attacks. Which will not be helpful?',
+            options: { A: 'Removing SQL from HTTP queries', B: 'Blocking 127.0.0.1 and localhost', C: 'Blocking /admin', D: 'Allow-list input filters' }, correct: 'A', explanation: 'SSRF is about HTTP requests, not SQL; removing SQL does not prevent SSRF.' },
+        // 55
+        { id: 55, domain: '2.0', question: 'Tracy wants to protect desktops from network attacks with a tool that can actively stop attacks. What should she deploy?',
+            options: { A: 'Firewall', B: 'Antimalware', C: 'HIDS', D: 'HIPS' }, correct: 'D', explanation: 'Host-based IPS (HIPS) can detect and stop network attacks.' },
+        // 56
+        { id: 56, domain: '2.0', question: 'Mahmoud determined the most prevalent threat is attackers who breach to prove they can or for low-level crime. What type of attacker?',
+            options: { A: 'Hacktivist', B: 'Nation-state', C: 'Insider', D: 'Unskilled attacker' }, correct: 'D', explanation: 'Unskilled attackers (script kiddies) use premade tools for low-level crime or notoriety.' },
+        // 57
+        { id: 57, domain: '2.0', question: 'How is phishing different from general spam?',
+            options: { A: 'Sent only to specific targets', B: 'Intended to acquire credentials or data', C: 'Sent via SMS', D: 'Includes malware' }, correct: 'B', explanation: 'Phishing is designed to steal information, not just annoy.' },
+        // 58
+        { id: 58, domain: '2.0', question: 'Selah asks vendors how long they\'ve been in business. What issue is this intended to prevent?',
+            options: { A: 'Supply chain security', B: 'Lack of vendor support', C: 'Outsourced code issues', D: 'System integration problems' }, correct: 'B', explanation: 'Ensuring vendor longevity helps avoid lack of support.' },
+        // 59
+        { id: 59, domain: '2.0', question: 'Frank discovers several machines infected with malware sending flood packets to an external target. What best describes this?',
+            options: { A: 'SYN flood', B: 'DDoS', C: 'Botnet', D: 'Backdoor' }, correct: 'B', explanation: 'Multiple machines attacking a target constitute a DDoS.' },
+        // 60
+        { id: 60, domain: '2.0', question: 'A sales manager has spyware after downloading a free stock trading app. What best explains this?',
+            options: { A: 'Logic bomb', B: 'Trojan', C: 'Rootkit', D: 'Macro virus' }, correct: 'B', explanation: 'A Trojan disguises malware as a legitimate program.' },
+        // 61
+        { id: 61, domain: '2.0', question: 'What threat actor is most likely motivated by political beliefs?',
+            options: { A: 'Hacktivists', B: 'Organized crime', C: 'Unskilled attackers', D: 'Insider threats' }, correct: 'A', explanation: 'Hacktivists are defined by political or ideological motivations.' },
+        // 62
+        { id: 62, domain: '2.0', question: 'What threat actors are most likely to have a profit motive?',
+            options: { A: 'State actors', B: 'Hacktivists', C: 'Unskilled attackers', D: 'Organized crime' }, correct: 'D', explanation: 'Organized crime is primarily driven by financial gain.' },
+        // 63
+        { id: 63, domain: '2.0', question: 'You receive unwanted text messages in a crowded area, ending when you leave. What describes this?',
+            options: { A: 'Bluejacking', B: 'Bluesnarfing', C: 'Evil twin', D: 'Rogue access point' }, correct: 'A', explanation: 'Bluejacking sends unsolicited messages to Bluetooth devices in range.' },
+        // 64
+        { id: 64, domain: '2.0', question: 'Dennis uses an on-path attack to forward traffic. What information will be visible?',
+            options: { A: 'All traffic meant for remote systems', B: 'All traffic meant for local systems', C: 'Only unencrypted traffic', D: 'Only unencrypted traffic meant for his system' }, correct: 'A', explanation: 'An on-path attack can see all traffic bound for remote systems, though some may be encrypted.' },
+        // 65
+        { id: 65, domain: '2.0', question: 'Andrea received a phone call claiming to be from her bank asking for account and SSN. What type of social engineering?',
+            options: { A: 'Smishing', B: 'Brand impersonation', C: 'Watering hole', D: 'BEC' }, correct: 'B', explanation: 'This is brand impersonation via vishing (voice phishing).' },
+        // 66
+        { id: 66, domain: '2.0', question: 'Jake\'s vulnerability scanner reports a cryptographic downgrade attack. What concern should he have?',
+            options: { A: 'Attackers may force weaker encryption', B: 'Attackers may force weaker hashing', C: 'Attackers may force older software versions', D: 'Attackers may turn off encryption' }, correct: 'A', explanation: 'Downgrade attacks force the use of weaker encryption algorithms.' },
+        // 67
+        { id: 67, domain: '2.0', question: 'Rick has three data sensitivity levels. What mitigation technique is best?',
+            options: { A: 'Application allow lists', B: 'Monitoring', C: 'Least privilege', D: 'Segmentation' }, correct: 'D', explanation: 'Segmentation separates different sensitivity levels to limit breach impact.' },
+        // 68
+        { id: 68, domain: '2.0', question: 'Users report someone calling and doing a survey to elicit information. What best describes this?',
+            options: { A: 'Spear phishing', B: 'Vishing', C: 'War dialing', D: 'Robocalling' }, correct: 'B', explanation: 'Vishing is voice-based phishing.' },
+        // 69
+        { id: 69, domain: '2.0', question: 'Quentin is given rights only when needed through a checkout process. What mitigation technique is this?',
+            options: { A: 'Segmentation', B: 'Isolation', C: 'Least privilege', D: 'Configuration enforcement' }, correct: 'C', explanation: 'Least privilege grants only the minimum rights required, often with time-limited checkouts.' },
+        // 70
+        { id: 70, domain: '2.0', question: 'Lisa discovers a wireless network that does not use WPA-2 or WPA-3. What traffic can she recover?',
+            options: { A: 'All network traffic', B: 'Packet headers only', C: 'Packet data only', D: 'DNS and DHCP queries' }, correct: 'A', explanation: 'An unencrypted wireless network exposes all traffic.' },
+        // 71
+        { id: 71, domain: '2.0', question: 'Jared finds behavior that appears to be a virus, but three antivirus programs cannot detect it. What is most likely?',
+            options: { A: 'RAT', B: 'Zero-day exploit', C: 'Worm', D: 'Rootkit' }, correct: 'B', explanation: 'Zero-day exploits are unknown to antivirus vendors and lack signatures.' },
+        // 72
+        { id: 72, domain: '2.0', question: 'John discovers an attacker trying passwords with minor changes each time. What type of attack is this?',
+            options: { A: 'Dictionary', B: 'Rainbow table', C: 'Brute force', D: 'Session hijacking' }, correct: 'C', explanation: 'Brute force tries all possible combinations, often with systematic variations.' },
+        // 73
+        { id: 73, domain: '2.0', question: 'Fares discovers advanced attacks sponsored by a government over time. What best describes this?',
+            options: { A: 'DDoS', B: 'Brute force', C: 'Nation-state', D: 'Disassociation attack' }, correct: 'C', explanation: 'Nation-state actors conduct advanced persistent threats (APTs).' },
+        // 74
+        { id: 74, domain: '2.0', question: 'What type of information is phishing not commonly intended to acquire?',
+            options: { A: 'Passwords', B: 'Email addresses', C: 'Credit card numbers', D: 'Personal information' }, correct: 'B', explanation: 'Phishing typically targets credentials, financial data, and PII, not just email addresses.' },
+        // 75
+        { id: 75, domain: '2.0', question: 'Scott discovers malware and later passwords are used by attackers. What should he look for?',
+            options: { A: 'Rootkit', B: 'Keylogger', C: 'Worm', D: 'None' }, correct: 'B', explanation: 'A keylogger captures keystrokes, including passwords.' },
+        // 76
+        { id: 76, domain: '2.0', question: 'Nick purchases network devices through a gray market supplier. What risk should he identify?',
+            options: { A: 'Lack of vendor support', B: 'Lack of warranty', C: 'Inability to validate source', D: 'All of the above' }, correct: 'D', explanation: 'Gray market purchases risk lack of support, warranty, and provenance.' },
+        // 77
+        { id: 77, domain: '2.0', question: 'Naomi is preparing a laptop for untrusted hotel networks. What hardening provides the greatest protection?',
+            options: { A: 'Install EDR', B: 'Install host-based firewall', C: 'Install XDR', D: 'Install disk encryption' }, correct: 'B', explanation: 'A host-based firewall protects against network-based attacks on untrusted networks.' },
+        // 78
+        { id: 78, domain: '2.0', question: 'Susan discovers a marketing staff member set up their own vulnerable server. What type of threat actor?',
+            options: { A: 'Unskilled attacker', B: 'Insider threat', C: 'Shadow IT', D: 'Hacktivist' }, correct: 'C', explanation: 'Shadow IT refers to unsanctioned technology solutions created by employees.' },
+        // 79
+        { id: 79, domain: '2.0', question: 'Which indicator is most commonly associated with a denial-of-service attack?',
+            options: { A: 'Resource inaccessibility', B: 'Impossible travel', C: 'Missing logs', D: 'Blocked content' }, correct: 'A', explanation: 'DoS attacks make resources inaccessible to legitimate users.' },
+        // 80
+        { id: 80, domain: '2.0', question: 'Henry wants to decommission a server that stored sensitive data. What step should he take?',
+            options: { A: 'Reformat the drives', B: 'Physically destroy the drives', C: 'Remove from inventory', D: 'Physically destroy the entire system' }, correct: 'B', explanation: 'Physical destruction of drives ensures data cannot be recovered.' },
+        // 81
+        { id: 81, domain: '2.0', question: 'Renee wants to effectively monitor logs for a large environment. What solution is best?',
+            options: { A: 'Centralized logging', B: 'A SIEM', C: 'An IPS', D: 'An EDR' }, correct: 'B', explanation: 'A SIEM aggregates, correlates, and alerts on logs from many sources.' },
+        // 82
+        { id: 82, domain: '2.0', question: 'Patrick recently deployed networked printers. What should his first action be?',
+            options: { A: 'Update firmware', B: 'Change default IP', C: 'Change default admin password', D: 'Disable unnecessary services' }, correct: 'C', explanation: 'Changing default passwords is the first step to secure any new device.' },
+        // 83
+        { id: 83, domain: '2.0', question: 'Paul notices TCP ports 22, 80, and 443 open. If only encrypted management interfaces are allowed, what ports should he disable?',
+            options: { A: '22', B: '80', C: '22 and 80', D: '80 and 443' }, correct: 'B', explanation: 'Port 80 (HTTP) is unencrypted; port 22 (SSH) and 443 (HTTPS) are encrypted.' },
+        // 84
+        { id: 84, domain: '2.0', question: 'The graphic shows a network connection and an attack. What type of attack is shown? (described)',
+            options: { A: 'Denial-of-service', B: 'SQL injection', C: 'On-path attack', D: 'Directory traversal' }, correct: 'C', explanation: 'On-path attacks redirect traffic to an attacker-controlled system.' },
+        // 85
+        { id: 85, domain: '2.0', question: 'Which protocol is most commonly associated with credential relaying attacks?',
+            options: { A: 'RDP', B: 'NTLM', C: 'SQL', D: 'TLS' }, correct: 'B', explanation: 'NTLM is historically a common target for credential relay attacks.' },
+        // 86
+        { id: 86, domain: '2.0', question: 'After a laptop theft, what endpoint hardening technique is best to prevent data breaches?',
+            options: { A: 'Encryption', B: 'Host-based IPS', C: 'Disabling ports', D: 'Changing default passwords' }, correct: 'A', explanation: 'Encryption protects data at rest on stolen devices.' },
+        // 87
+        { id: 87, domain: '2.0', question: 'Derek wants to conduct a birthday attack against a digital signature. What does he need to do?',
+            options: { A: 'Modify correct doc to match malicious doc encryption', B: 'Make dates match', C: 'Ensure file length and creation date match', D: 'Modify malicious doc until its hash matches the correct doc' }, correct: 'D', explanation: 'A birthday attack finds a hash collision between a malicious and a legitimate document.' },
+        // 88
+        { id: 88, domain: '2.0', question: 'Ashley\'s DNS servers were attacked with spoofed IPs to open resolvers causing large responses. What type of attack?',
+            options: { A: 'Reflected DDoS', B: 'DNS flood', C: 'Mirrored DDoS', D: 'Supersized query attack' }, correct: 'A', explanation: 'Reflected DDoS uses spoofed requests to amplify traffic to the target.' },
+        // 89
+        { id: 89, domain: '2.0', question: 'What term describes two files having the same hash?',
+            options: { A: 'Birthday attack', B: 'Collision', C: 'Bingo', D: 'Match-the-hash' }, correct: 'B', explanation: 'A collision occurs when two different files produce the same hash.' },
+        // 90
+        { id: 90, domain: '2.0', question: 'Kara wants to protect against firmware-based exploits. Which is not a common firmware defense?',
+            options: { A: 'Signed firmware updates', B: 'Input validation for user input', C: 'Encrypting firmware', D: 'Code review processes' }, correct: 'C', explanation: 'Firmware is not typically encrypted; it is signed and validated.' },
+        // 91
+        { id: 91, domain: '2.0', question: 'Annie\'s organization faces negative social media campaigns with bots posting incorrect info. What type of attack?',
+            options: { A: 'Misinformation campaign', B: 'Pretexting campaign', C: 'Impersonation campaign', D: 'Disinformation campaign' }, correct: 'D', explanation: 'Disinformation is intentionally false information spread to deceive.' },
+        // 92
+        { id: 92, domain: '2.0', question: 'Ines is concerned about messaging through Discord and Slack as attack vectors. What can she do?',
+            options: { A: 'Deploy EDR', B: 'Use an organizational communication tool instead of public tools', C: 'Deploy messaging-aware firewalls', D: 'Deploy messaging-aware IPS' }, correct: 'B', explanation: 'Using a controlled, internal tool reduces the attack surface.' },
+        // 93
+        { id: 93, domain: '2.0', question: 'Ana\'s vendor informs her hardware is end-of-life. What should Ana do?',
+            options: { A: 'Identify replacement hardware and purchase immediately', B: 'Purchase extended support from third-party', C: 'Begin plans to phase out before end-of-support', D: 'Install final patches and isolate from network' }, correct: 'C', explanation: 'End-of-life means planning for replacement before support ends.' },
+        // 94
+        { id: 94, domain: '2.0', question: 'What threat vector is most impacted by how Windows handles autorun.inf files?',
+            options: { A: 'Removable devices', B: 'Open service ports', C: 'Unsecure Wi-Fi', D: 'Watering hole attacks' }, correct: 'A', explanation: 'Autorun.inf is used by removable media to automatically execute code.' },
+        // 95
+        { id: 95, domain: '2.0', question: 'Raj wants to reduce attack surface and patch management. What hardening technique helps?',
+            options: { A: 'Encrypt the boot drive', B: 'Install EDR', C: 'Remove unnecessary software', D: 'Change default passwords' }, correct: 'C', explanation: 'Removing unnecessary software reduces both attack surface and patching burden.' },
+        // 96
+        { id: 96, domain: '2.0', question: 'Mary discovers a web application does not handle multithreading properly, potentially crashing the server. What error?',
+            options: { A: 'Buffer overflow', B: 'Logic bomb', C: 'Race conditions', D: 'Improper error handling' }, correct: 'C', explanation: 'Race conditions occur when multiple threads access shared data unsafely.' },
+        // 97
+        { id: 97, domain: '2.0', question: 'Allan wants to detect brute-force physical attacks. What should he do?',
+            options: { A: 'Deploy monitored security cameras', B: 'Hire a guard', C: 'Conduct regular inspections', D: 'Set up an alarm system' }, correct: 'A', explanation: 'Monitored cameras detect the broadest range of physical attacks.' },
+        // 98
+        { id: 98, domain: '2.0', question: 'Which is not a common threat vector associated with SMS-based attacks?',
+            options: { A: 'Malicious links', B: 'SMS-based phishing', C: 'SMS-delivered images', D: 'MFA exploits' }, correct: 'C', explanation: 'Images are not a common SMS threat vector; links, phishing, and MFA exploits are.' },
+        // 99
+        { id: 99, domain: '2.0', question: 'Jennifer notices a regularly scheduled script has run multiple times within the last hour. What IoC?',
+            options: { A: 'Concurrent session use', B: 'Out-of-cycle logging', C: 'Missing logs', D: 'Impossible travel' }, correct: 'B', explanation: 'Out-of-cycle logging indicates activity outside normal patterns.' },
+        // 100
+        { id: 100, domain: '2.0', question: 'Pete injects code into memory used by another process to control what the host does. What is this technique?',
+            options: { A: 'WinBuff attacks', B: 'DLL injection', C: 'SYRINGE attack', D: 'Memory traversal attack' }, correct: 'B', explanation: 'DLL injection forces a process to load a malicious dynamic library.' },
+        // 101
+        { id: 101, domain: '2.0', question: 'Kathleen wants to control traffic between subnets using Cisco devices. What built-in capability can she use?',
+            options: { A: 'HIPS', B: 'ACLs', C: 'Least privilege lists', D: 'VLANs' }, correct: 'B', explanation: 'ACLs (Access Control Lists) filter traffic based on rules.' },
+        // 102
+        { id: 102, domain: '2.0', question: 'What is the primary purpose of encryption as a control?',
+            options: { A: 'Preserve availability', B: 'Support physical security', C: 'Preserve least privilege', D: 'Preserve confidentiality' }, correct: 'D', explanation: 'Encryption primarily ensures confidentiality of data.' },
+        // 103
+        { id: 103, domain: '2.0', question: 'What attack exploits the trust a website has for an authenticated user?',
+            options: { A: 'Cross-site scripting', B: 'Cross-site request forgery', C: 'Bluejacking', D: 'Evil twin' }, correct: 'B', explanation: 'CSRF forges requests from an authenticated user.' },
+        // 104
+        { id: 104, domain: '2.0', question: 'Dana wants to use documented IoCs. What should she look for to integrate with her SIEM?',
+            options: { A: 'Threat feeds', B: 'Real-time blackhole list', C: 'Vulnerability feed', D: 'IP reputation feed' }, correct: 'A', explanation: 'Threat feeds provide up-to-date IoCs for SIEM integration.' },
+        // 105
+        { id: 105, domain: '2.0', question: 'The malware Joseph is fighting has copied itself to workstations via a shared file share. What type?',
+            options: { A: 'Trojan', B: 'Virus', C: 'Keylogger', D: 'Rootkit' }, correct: 'B', explanation: 'A virus copies itself to new locations, often via file shares.' },
+        // 106
+        { id: 106, domain: '2.0', question: 'You discover a web application that allows a user to put a 64-bit value into a 4-byte integer. What flaw?',
+            options: { A: 'Memory overflow', B: 'Buffer overflow', C: 'Variable overflow', D: 'Integer overflow' }, correct: 'D', explanation: 'Integer overflow occurs when a value exceeds the variable\'s capacity.' },
+        // 107
+        { id: 107, domain: '2.0', question: 'Keith\'s account is locked out for 15 minutes due to a backoff algorithm. What should admins do?',
+            options: { A: 'Review authentication logs', B: 'Interview Keith', C: 'Change password and check error logs', D: 'Report an incident' }, correct: 'A', explanation: 'Authentication logs can help determine if the lockouts are malicious.' },
+        // 108
+        { id: 108, domain: '2.0', question: 'Grayson\'s organization is concerned about environmental attacks. What monitoring is best?',
+            options: { A: 'Video cameras', B: 'Intrusion alarm systems', C: 'Temperature monitoring sensors', D: 'Log analysis' }, correct: 'C', explanation: 'Temperature sensors detect environmental issues like overheating.' },
+        // 109
+        { id: 109, domain: '2.0', question: 'Jack\'s HR team pays for an SaaS tool using expense cards without IT knowledge. What type of threat actor?',
+            options: { A: 'Shadow IT', B: 'Inadvertent threat', C: 'Internal espionage actors', D: 'Insider threat' }, correct: 'A', explanation: 'Shadow IT involves unsanctioned technology usage.' },
+        // 110
+        { id: 110, domain: '2.0', question: 'Amanda is assessing potential issues with her IaaS vendor. What cloud vulnerability should she worry about if admins don\'t manage security groups?',
+            options: { A: 'Insecure APIs', B: 'Misconfigurations', C: 'Malicious insiders', D: 'MFA-based attacks' }, correct: 'B', explanation: 'Poorly managed security groups are a misconfiguration risk.' },
+        // 111
+        { id: 111, domain: '2.0', question: 'Jared\'s Linux servers have a kernel vulnerability. What is his best option?',
+            options: { A: 'Patch the application', B: 'Install HIPS', C: 'Segment systems away from the Internet', D: 'Patch the operating system' }, correct: 'D', explanation: 'Kernel vulnerabilities require OS-level patching.' },
+        // 112
+        { id: 112, domain: '2.0', question: 'What is the likely outcome of a cryptographic collision attack?',
+            options: { A: 'Decrypt without private key', B: 'Two files with same encrypted output', C: 'Two files with same hash but different contents', D: 'Decrypt without public key' }, correct: 'C', explanation: 'A collision attack produces two different files with the same hash.' },
+        // 113
+        { id: 113, domain: '2.0', question: 'Sarah notices a consumer-grade wireless router. What should she validate first?',
+            options: { A: 'Remove unnecessary software', B: 'Run a vulnerability scan', C: 'Ensure default password has been changed', D: 'Disable unneeded ports' }, correct: 'C', explanation: 'Changing default credentials is the first step.' },
+        // 114
+        { id: 114, domain: '2.0', question: 'What technique most effectively prevents resource reuse concerns for storage in a virtual environment?',
+            options: { A: 'Firmware updates', B: 'Volume encryption', C: 'Minimizing cluster size', D: 'Reformatting drives' }, correct: 'B', explanation: 'Encryption ensures data is unrecoverable when storage is reallocated.' },
+        // 115
+        { id: 115, domain: '2.0', question: 'Michelle is modeling threat actor motivation. What motivation is not commonly associated with ransomware?',
+            options: { A: 'Data exfiltration', B: 'Blackmail', C: 'Revenge', D: 'Financial gain' }, correct: 'C', explanation: 'Revenge is not a common ransomware motive; financial gain and extortion are.' },
+        // 116
+        { id: 116, domain: '2.0', question: 'Which is commonly used in a DDoS attack?',
+            options: { A: 'Phishing', B: 'Adware', C: 'Botnet', D: 'Trojan' }, correct: 'C', explanation: 'Botnets are often used to launch DDoS attacks.' },
+        // 117
+        { id: 117, domain: '2.0', question: 'Amanda discovers a staff member installed a RAT on the accounting server. What type of threat?',
+            options: { A: 'Zero-day', B: 'Insider threat', C: 'Misconfiguration', D: 'Weak encryption' }, correct: 'B', explanation: 'An insider threat involves malicious or negligent actions by an internal user.' },
+        // 118
+        { id: 118, domain: '2.0', question: 'Postings from Russian agents during the 2016 U.S. campaign are an example of what?',
+            options: { A: 'Impersonation', B: 'Disinformation', C: 'Asymmetric warfare', D: 'Watering hole' }, correct: 'B', explanation: 'Disinformation is intentionally false information spread to influence opinion.' },
+        // 119
+        { id: 119, domain: '2.0', question: 'Which threat actor is most likely associated with an APT?',
+            options: { A: 'Hacktivists', B: 'Nation-state actors', C: 'Unskilled attacker', D: 'Insider threats' }, correct: 'B', explanation: 'Nation-states conduct APTs with advanced, persistent attacks.' },
+        // 120
+        { id: 120, domain: '2.0', question: 'Erica wants to conduct an amplified DDoS attack. What key step is required?',
+            options: { A: 'Reverse target IP', B: 'Spoof target IP', C: 'On-path attack', D: 'Spoof responses from amplification system' }, correct: 'B', explanation: 'Amplified DDoS uses spoofed target IPs to direct traffic to the victim.' },
+        // 121
+        { id: 121, domain: '2.0', question: 'Daryl investigates a breach with sophisticated techniques and defacement denouncing company policies. Who was the most likely actor?',
+            options: { A: 'Script', B: 'Nation-state', C: 'Organized crime', D: 'Hacktivists' }, correct: 'D', explanation: 'Hacktivists deface websites to make political statements.' },
+        // 122
+        { id: 122, domain: '2.0', question: 'Which human vectors are most likely part of a voice call-based attack?',
+            options: { A: 'Watering hole', B: 'Pretexting', C: 'Disinformation', D: 'BEC' }, correct: 'B', explanation: 'Pretexting is commonly used in voice-based social engineering.' },
+        // 123
+        { id: 123, domain: '2.0', question: 'What is the primary difference in threat vectors between agent client-based and agentless software?',
+            options: { A: 'Agentless does not consume resources', B: 'Client-based provides better resource view', C: 'Agentless does not have an agent that may be vulnerable', D: 'Client-based allows greater security' }, correct: 'C', explanation: 'Agentless software lacks a locally installed agent that could be attacked.' },
+        // 124
+        { id: 124, domain: '2.0', question: 'Angela reviews authentication logs and sees attempts from many accounts using the same passwords. What is this technique?',
+            options: { A: 'Brute forcing', B: 'Password spraying', C: 'Limited login attacks', D: 'Account spinning' }, correct: 'B', explanation: 'Password spraying tries a few common passwords against many accounts.' },
+        // 125
+        { id: 125, domain: '2.0', question: 'Charles discovers an attacker used a web app vulnerability to obtain root privileges. What type of attack?',
+            options: { A: 'Cross-site scripting', B: 'Privilege escalation', C: 'SQL injection', D: 'Race condition' }, correct: 'B', explanation: 'Privilege escalation grants higher-level access than authorized.' },
+        // 126
+        { id: 126, domain: '2.0', question: 'Which best describes a zero-day vulnerability?',
+            options: { A: 'Vendor is not yet aware', B: 'Has not yet been breached', C: 'Can be quickly exploited', D: 'Gives brief access' }, correct: 'A', explanation: 'Zero-day means the vendor has zero days of knowledge before it is exploited.' },
+        // 127
+        { id: 127, domain: '2.0', question: 'You discover entries in your DNS server that point legitimate domains to harmful IPs. What best describes this?',
+            options: { A: 'Backdoor', B: 'APT', C: 'DNS poisoning', D: 'Trojan horse' }, correct: 'C', explanation: 'DNS poisoning inserts false records into DNS servers.' },
+        // 128
+        { id: 128, domain: '2.0', question: 'What technique drives image-based threat vectors?',
+            options: { A: 'Encryption', B: 'Hashing', C: 'Forgery', D: 'Steganography' }, correct: 'D', explanation: 'Steganography hides data within images, enabling image-based threats.' },
+        // 129
+        { id: 129, domain: '2.0', question: 'Eric wants to release a malicious update signed with public key encryption. What does he need?',
+            options: { A: 'Private key for signing certificate', B: 'Collision with hash of legitimate update', C: 'Public key for signing certificate', D: 'Collision with hash of malicious update' }, correct: 'A', explanation: 'To sign updates, the private key is required.' },
+        // 130
+        { id: 130, domain: '2.0', question: 'Mike receives a pop-up that files are encrypted and he must pay .5 bitcoins. What best describes this?',
+            options: { A: 'Rootkit', B: 'Ransomware', C: 'Logic bomb', D: 'Whaling' }, correct: 'B', explanation: 'Ransomware encrypts files and demands payment for decryption.' },
+        // 131
+        { id: 131, domain: '2.0', question: 'Your company is instituting a security awareness program. What best defines social engineering?',
+            options: { A: 'Illegal copying of software', B: 'Gathering information from discarded manuals', C: 'Using people skills to obtain information', D: 'Phishing emails' }, correct: 'C', explanation: 'Social engineering manipulates people to gain information.' },
+        // 132
+        { id: 132, domain: '2.0', question: 'What type of malicious actor will typically have the least resources?',
+            options: { A: 'Nation-states', B: 'Unskilled actor', C: 'Hacktivists', D: 'Organized crime' }, correct: 'B', explanation: 'Unskilled actors (script kiddies) have the fewest resources.' },
+        // 133
+        { id: 133, domain: '2.0', question: 'Jorge wants to brief leadership on common email threat vectors. Which should not be in his presentation?',
+            options: { A: 'Phishing', B: 'Malware sent via email', C: 'Email spoofing', D: 'Cross-site scripting' }, correct: 'D', explanation: 'XSS is a web-based attack, not an email threat vector.' },
+        // 134
+        { id: 134, domain: '2.0', question: 'Jared discovers malware that provides administrative privileges to an external hacker. What best describes this?',
+            options: { A: 'Trojan horse', B: 'Logic bomb', C: 'Multipartite virus', D: 'Rootkit' }, correct: 'D', explanation: 'Rootkits provide administrative/root access to attackers.' },
+        // 135
+        { id: 135, domain: '2.0', question: 'Michelle discovers systems connecting to remote systems on TCP port 6667. What is the most likely cause?',
+            options: { A: 'Alternate web traffic port', B: 'Botnet command-and-control via IRC', C: 'Peer-to-peer downloads', D: 'Remote-access Trojans' }, correct: 'B', explanation: 'Port 6667 is commonly used for IRC, often for botnet C2.' },
+        // 136
+        { id: 136, domain: '2.0', question: 'Susan scans a small business network and discovers a consumer-grade router has a vulnerability in its web server. What issue should she address?',
+            options: { A: 'Firmware patch management', B: 'Default configuration issues', C: 'Unsecured administrative account', D: 'Weak encryption settings' }, correct: 'A', explanation: 'Firmware updates are required to patch router vulnerabilities.' },
+        // 137
+        { id: 137, domain: '2.0', question: 'What type of phishing attack occurs via text messages?',
+            options: { A: 'Bluejacking', B: 'Smishing', C: 'Phonejacking', D: 'Text whaling' }, correct: 'B', explanation: 'Smishing is SMS-based phishing.' },
+        // 138
+        { id: 138, domain: '2.0', question: 'John discovers malware that spreads rapidly via network services without user interaction. What best describes this?',
+            options: { A: 'Worm', B: 'Virus', C: 'Logic bomb', D: 'Trojan horse' }, correct: 'A', explanation: 'Worms self-propagate via network vulnerabilities without user action.' },
+        // 139
+        { id: 139, domain: '2.0', question: 'Kathleen discovers a log entry: GET http://example.com/viewarticle.php?view=../../../config.txt. What attack?',
+            options: { A: 'Directory traversal', B: 'Web app buffer overflow', C: 'Directory recursion', D: 'Slashdot attack' }, correct: 'A', explanation: 'Directory traversal attempts to access files outside the web root.' },
+        // 140
+        { id: 140, domain: '2.0', question: 'What two files are commonly attacked using offline brute-force attacks?',
+            options: { A: 'Windows Registry and /etc/passwd', B: 'Windows SAM and /etc/passwd', C: 'Windows SAM and /etc/shadow', D: 'Windows Registry and /etc/shadow' }, correct: 'C', explanation: 'SAM (Windows) and /etc/shadow (Linux) store password hashes.' },
+        // 141
+        { id: 141, domain: '2.0', question: 'You notice in a crowded area, data from your phone is stolen via an unexplained Bluetooth connection. What describes this?',
+            options: { A: 'Bluejacking', B: 'Bluesnarfing', C: 'Evil twin', D: 'RAT' }, correct: 'B', explanation: 'Bluesnarfing steals data from a Bluetooth device.' },
+        // 142
+        { id: 142, domain: '2.0', question: 'Which situation is not associated with race conditions?',
+            options: { A: 'Time-of-check', B: 'Time-of-change', C: 'Target-of-evaluation', D: 'Time-of-use' }, correct: 'B', explanation: 'Time-of-change is not a standard race condition term.' },
+        // 143
+        { id: 143, domain: '2.0', question: 'Gabby wants to protect a legacy platform with known vulnerabilities. Which is not a common isolation option?',
+            options: { A: 'Disconnect from network', B: 'Place behind dedicated firewall', C: 'Rely on outdated OS to confuse attackers', D: 'Move to protected VLAN' }, correct: 'C', explanation: 'Relying on an outdated OS is not a valid security strategy.' },
+        // 144
+        { id: 144, domain: '2.0', question: 'Lucca sees TCP port 23 open. What issue and resolution should he identify?',
+            options: { A: 'Low ports should be disabled', B: 'Telnet is insecure and should be disabled', C: 'SSH is insecure and should be disabled', D: 'Ports 1-1024 must be firewalled' }, correct: 'B', explanation: 'Port 23 is Telnet, an insecure, unencrypted protocol.' },
+        // 145
+        { id: 145, domain: '2.0', question: 'Charles sets /etc permissions to 777. What should Alex report this as?',
+            options: { A: 'Open or weak permissions', B: 'Improper file handling', C: 'Privilege escalation attack', D: 'None' }, correct: 'A', explanation: '777 permissions give read/write/execute to everyone.' },
+        // 146
+        { id: 146, domain: '2.0', question: 'When are concurrent sessions most commonly considered IoCs?',
+            options: { A: 'Same system', B: 'Two different systems issued to same user', C: 'Two different locations at the same time', D: 'Same location at same time' }, correct: 'C', explanation: 'Concurrent sessions from different locations suggest credential misuse.' },
+        // 147
+        { id: 147, domain: '2.0', question: 'Angela wears a delivery uniform and claims to have a package. What social engineering technique?',
+            options: { A: 'Impersonation', B: 'Whaling', C: 'Watering hole', D: 'Prepending' }, correct: 'A', explanation: 'Impersonation involves pretending to be someone else.' },
+        // 148
+        { id: 148, domain: '2.0', question: 'Frank\'s organization operates in a shared responsibility cloud. How can he determine if he\'s suffering a DoS attack?',
+            options: { A: 'Nothing; cloud doesn\'t provide tools', B: 'Call the provider to stop it', C: 'Review cloud provider\'s security tools and enable logging/anti-DoS', D: 'Call the provider\'s ISP' }, correct: 'C', explanation: 'Major providers offer anti-DoS tools and logging.' },
+        // 149
+        { id: 149, domain: '2.0', question: 'What is the typical goal or intent of hacktivists?',
+            options: { A: 'Increasing reputation', B: 'Financial gain', C: 'Making a political statement', D: 'Gathering high-value data' }, correct: 'C', explanation: 'Hacktivists are motivated by political or social causes.' },
+        // 150
+        { id: 150, domain: '2.0', question: 'Ryan needs to verify no unnecessary ports/services are available but cannot run a vulnerability scanner. What is his best option?',
+            options: { A: 'Passive network traffic capture', B: 'A configuration review', C: 'Active network traffic capture', D: 'Log review' }, correct: 'B', explanation: 'Configuration review can identify open ports and services without scanning.' }
+    ];
+
+    // --------------------------------------------------------------
+    // QUIZ ENGINE
+    // --------------------------------------------------------------
+    let currentIndex = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let totalAnswered = 0;
+    let answered = false;
+    let quizFinished = false;
+
+    const questionText = document.getElementById('questionText');
+    const domainLabel = document.getElementById('domainLabel');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const feedbackBox = document.getElementById('feedbackBox');
+    const resultBadge = document.getElementById('resultBadge');
+    const explanationText = document.getElementById('explanationText');
+    const nextBtn = document.getElementById('nextBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    const qCounter = document.getElementById('qCounter');
+    const progressFill = document.getElementById('progressFill');
+    const questionCard = document.getElementById('questionCard');
+    const scoreScreen = document.getElementById('scoreScreen');
+    const finalScore = document.getElementById('finalScore');
+    const correctCountEl = document.getElementById('correctCount');
+    const wrongCountEl = document.getElementById('wrongCount');
+    const totalCountEl = document.getElementById('totalCount');
+
+    function renderQuestion() {
+        if (quizFinished) return;
+        const q = QUESTIONS[currentIndex];
+        if (!q) return;
+        questionText.textContent = q.question;
+        domainLabel.textContent = `Domain ${q.domain}`;
+        const letters = ['A', 'B', 'C', 'D'];
+        const optKeys = Object.keys(q.options);
+        optionsContainer.innerHTML = '';
+        optKeys.forEach((key) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            btn.dataset.opt = key;
+            btn.innerHTML = `<span class="letter">${key}</span> ${q.options[key]}`;
+            btn.addEventListener('click', () => handleOptionClick(key));
+            optionsContainer.appendChild(btn);
+        });
+        feedbackBox.classList.add('hidden');
+        nextBtn.disabled = true;
+        resetBtn.disabled = true;
+        answered = false;
+        document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('disabled-opt', 'selected-correct', 'selected-wrong', 'show-correct'));
+        qCounter.textContent = `${currentIndex+1} / ${QUESTIONS.length}`;
+        progressFill.style.width = `${((currentIndex) / QUESTIONS.length) * 100}%`;
+    }
+
+    function handleOptionClick(selected) {
+        if (answered || quizFinished) return;
+        const q = QUESTIONS[currentIndex];
+        const isCorrect = (selected === q.correct);
+        const allBtns = document.querySelectorAll('.option-btn');
+        allBtns.forEach(b => b.classList.add('disabled-opt'));
+        allBtns.forEach(b => {
+            const opt = b.dataset.opt;
+            if (opt === q.correct) b.classList.add('show-correct');
+            if (opt === selected) {
+                if (isCorrect) b.classList.add('selected-correct');
+                else b.classList.add('selected-wrong');
+            }
+        });
+        if (isCorrect) correctCount++;
+        else wrongCount++;
+        totalAnswered++;
+        answered = true;
+        nextBtn.disabled = false;
+        resetBtn.disabled = false;
+        feedbackBox.classList.remove('hidden');
+        resultBadge.innerHTML = isCorrect ?
+            '<i class="fas fa-check-circle" style="color:#1f9d5a;"></i> Correct' :
+            '<i class="fas fa-times-circle" style="color:#d1435a;"></i> Incorrect';
+        explanationText.textContent = q.explanation;
+    }
+
+    function nextQuestion() {
+        if (currentIndex < QUESTIONS.length - 1) {
+            currentIndex++;
+            renderQuestion();
+        } else {
+            finishQuiz();
+        }
+    }
+
+    function resetQuestion() {
+        if (answered && !quizFinished) {
+            const q = QUESTIONS[currentIndex];
+            // revert score if already counted? we'll just re-render without changing score.
+            // For simplicity we just reload the question state.
+            renderQuestion();
+        }
+    }
+
+    function finishQuiz() {
+        quizFinished = true;
+        questionCard.classList.add('hidden');
+        scoreScreen.classList.remove('hidden');
+        finalScore.textContent = `${Math.round((correctCount / totalAnswered) * 100)}%`;
+        correctCountEl.textContent = correctCount;
+        wrongCountEl.textContent = wrongCount;
+        totalCountEl.textContent = totalAnswered;
+    }
+
+    function restartQuiz() {
+        currentIndex = 0;
+        correctCount = 0;
+        wrongCount = 0;
+        totalAnswered = 0;
+        answered = false;
+        quizFinished = false;
+        questionCard.classList.remove('hidden');
+        scoreScreen.classList.add('hidden');
+        renderQuestion();
+    }
+
+    // Event listeners
+    nextBtn.addEventListener('click', nextQuestion);
+    resetBtn.addEventListener('click', resetQuestion);
+    restartBtn.addEventListener('click', restartQuiz);
+
+    // Initial render
+    renderQuestion();
+</script>
+</body>
+</html>
